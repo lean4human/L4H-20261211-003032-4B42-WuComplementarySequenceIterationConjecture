@@ -24,6 +24,30 @@
           "value": "这个猜想问的是，一条互补序列的增长速度能否统一控制求另一条序列各项所需的迭代步数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first term has zero-based enumeration index zero. Counting at zero gives zero. The positive parameter includes one, and an initial fixed point requires zero updates.",
+        "correspondence": {
+          "conclusion": "For every positive target index the iteration reaches the corresponding enumerated value within the positive integer parameter plus one updates.",
+          "correspondence": "The Lean equality after exactly the allowed number of updates represents arrival at or before that time, since the enumerated value is a fixed point of the same update map.",
+          "definitions": "Printed page 2 defines increasing one-based positive enumerations, the complementary counting function and the least fixed point. Algorithm 1 on page 4 starts from the requested index.",
+          "hypotheses": "Both positive parts admit enumerations at every positive index. The frozen interpretation uses a positive integer parameter and divergence to positive infinity of the complement term divided by the stated power.",
+          "reviewer": "site-review-Dic4yGWPAW5vFUThcWGj4-PB4P0zrh_xRqcnthxP06Y",
+          "scope": "The bound covers Algorithm 1 from the index for arbitrary predicates under the growth hypothesis. Wu gives the consecutive-gap theorem and the bisection algorithm in separate passages.",
+          "source_statement": "Section 2.3, Conjecture 2, printed page 18 of the 2025 journal version of Algorithms for Complementary Sequences, states a conditional upper bound on function iteration."
+        },
+        "dependencies": "The target uses Mathlib for natural-number enumeration, set cardinality, real powers, filter limits and function iteration. Wu supplies the fixed-point interpretation of the counting update.",
+        "domains": "The predicate is on natural numbers. Enumerated values and queried indices are positive, counting inputs may be zero, and the ratio and exponent are evaluated over the reals.",
+        "evidence": {
+          "audit_sha256": "6c643be89dcfa5a52b791c56314f470560e2c0352274699044b19fbe43aeceed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0543fc55d078992a40d30558c41c7ed3e2f9c60773ec87eb64a2103128256d26"
+        },
+        "nonvacuity": "Take the negative part to be the positive cubes with the parameter equal to one. Both parts are infinite and the cube enumeration divided by the square of its index tends to positive infinity.",
+        "preparer": "site-publication-8217be34930b362933269c75dc15494a742a6cda",
+        "reviewer": "site-review-Dic4yGWPAW5vFUThcWGj4-PB4P0zrh_xRqcnthxP06Y",
+        "source_sha256": "c182f515123de2e623478c87c74c3b070b65bba1bbe48492697abe74b45fdf78",
+        "target_digest": "c97ddb1151ad3983052aac1c5e6258f8ea8ce1bb13eee334423642d057cfa5a9"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "8217be34930b362933269c75dc15494a742a6cda",
         "sha256": "c182f515123de2e623478c87c74c3b070b65bba1bbe48492697abe74b45fdf78"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c97ddb1151ad3983052aac1c5e6258f8ea8ce1bb13eee334423642d057cfa5a9"
     }
   }
