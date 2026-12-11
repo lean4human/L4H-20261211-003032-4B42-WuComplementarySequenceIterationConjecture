@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first positive index maps to enumeration index zero. The value of the predicate at zero has no effect on either set.",
+      "clause": "positive-enumerations",
+      "conclusion": "The negative enumeration enters the growth hypothesis, and the positive enumeration supplies the value that the iteration must reach.",
+      "definitions": "The two sets consist of positive naturals satisfying the predicate and positive naturals failing it. Natural-number enumeration uses the index decreased by one.",
+      "dependencies": "Mathlib provides the natural-number enumeration and infinitude predicates representing Wu’s two enumerations on printed page 2.",
+      "hypotheses": "Each positive part is required to be infinite, so both enumerations are defined at every positive index used in the conjecture.",
+      "nonvacuity": "The positive cubes give infinitely many excluded values. Every positive cube followed by one gives an included value, so the other part is infinite too.",
+      "quantifiers": "The outer binder ranges over every predicate on natural numbers. Each positive index selects a term of the increasing enumeration.",
+      "scope_and_credit": "Wu defines the two sequences for a general predicate on printed page 2. This clause ranges over arbitrary predicates, as used by Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The counted set is empty at input zero, and a negative-part value equal to a positive input is counted at that input.",
+      "clause": "complement-count",
+      "conclusion": "The update adds the count of the negative part to the original positive target index, which remains fixed across applications.",
+      "definitions": "The cardinality of the bounded set is Wu’s complementary count. Membership requires a positive value at most the input and failure of the predicate.",
+      "dependencies": "Set cardinality applies to a subset of the finite interval of positive naturals at most the input. The count uses the declared predicate and interval.",
+      "hypotheses": "The inclusive upper bound makes the counted set finite for every natural input, including when the entire negative part is infinite.",
+      "nonvacuity": "For the negative part consisting of positive cubes, input one counts its single first element and input zero counts the empty set.",
+      "quantifiers": "For each natural input to the update, the count ranges over all natural candidates from one through that input, inclusive.",
+      "scope_and_credit": "Printed page 2 defines the complementary count in Section 2. Algorithm 1 uses that count inside the fixed-point map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parameter one is included and squares the index in the denominator. Index zero falls outside every sufficiently late tail of the limit.",
+      "clause": "asymptotic-growth",
+      "conclusion": "The growth condition is an antecedent for the iteration bound, which then applies at each positive target index.",
+      "definitions": "The frozen ratio divides the real-valued negative enumeration by the index raised to one plus the reciprocal of the parameter.",
+      "dependencies": "Mathlib real powers and filter convergence express the quotient limit. Real coercions give real division and exponentiation.",
+      "hypotheses": "The parameter is at least one and the complement is infinite. The README interprets faster growth as divergence of this quotient to positive infinity.",
+      "nonvacuity": "With the positive cubes as the negative enumeration and parameter one, the ratio at each positive index equals that index and tends to positive infinity.",
+      "quantifiers": "The conjecture applies to every positive integer parameter. The limit runs through natural indices independently of the later universal target index.",
+      "scope_and_credit": "Wu states the comparative condition on printed page 18. The quotient limit and positive integer parameter are the explicit reading adopted for this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero applications leave the initial index in place. When the initial index is the sought fixed point, all later applications also leave it there.",
+      "clause": "iteration-and-start",
+      "conclusion": "The least fixed point is the requested term of the positive enumeration. The target states arrival at that value using function iteration.",
+      "definitions": "Iteration begins at the queried index. Each update applies the map that adds the complement count to that original index.",
+      "dependencies": "Mathlib iteration encodes repeated application of the update map. Wu’s fixed-point identity on page 2 identifies the endpoint.",
+      "hypotheses": "The queried index is positive and both enumerations exist there. Each update value is natural because the count is natural.",
+      "nonvacuity": "For the positive cubes as the negative part and target index two, the first update sends two to three, the second positive integer outside the cubes.",
+      "quantifiers": "For each positive query and successive update number, the same counting map is applied with the queried index held constant.",
+      "scope_and_credit": "Algorithm 1 on page 4 starts from the index. Wu attributes the corresponding method to Lambek and Moser in Section 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound covers the first queried index and parameter one. It accommodates arrival at the initial point and at the final permitted update.",
+      "clause": "uniform-iteration-bound",
+      "conclusion": "Reaching the least fixed point by the parameter plus one updates gives equality at that update because further updates preserve it. The equality also witnesses the bound.",
+      "definitions": "The step bound is equality between the result after the specified number of updates and the requested positive enumeration term.",
+      "dependencies": "The fixed-point identity uses the count of positive-part values at its enumerated term and the partition of positive integers into the two parts.",
+      "hypotheses": "The growth hypothesis is a single limit on the negative enumeration. The conclusion includes every positive requested index without a threshold.",
+      "nonvacuity": "The growth antecedent is satisfiable with the negative enumeration of positive cubes and parameter one, so it gives a substantive iteration condition.",
+      "quantifiers": "For every admissible predicate and positive integer parameter with the growth hypothesis, the conclusion covers every positive target index.",
+      "scope_and_credit": "Wu poses this general bound in Conjecture 2 on printed page 18. Theorem 1 and the pyramidal formula in Conjecture 1 have their own hypotheses and conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0543fc55d078992a40d30558c41c7ed3e2f9c60773ec87eb64a2103128256d26",
+  "repository": "lean4human/L4H-20261211-003032-4B42-WuComplementarySequenceIterationConjecture",
+  "reviewer_operation": "site-review-Dic4yGWPAW5vFUThcWGj4-PB4P0zrh_xRqcnthxP06Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete numbered conjecture on printed page 18 was matched against the frozen statement and declaration. Printed pages 2 through 4 supply the positive one-based complementary enumerations, inclusive counting interval, least fixed point and initial index in Algorithm 1. The frozen statement makes the comparative growth hypothesis and positive integer parameter explicit. Every positive requested index is covered by the equality after the allowed number of updates. The paper gives a consecutive-gap theorem and describes bisection separately. Conjecture 1 on printed page 12 concerns a distinct exact formula for pyramidal complements.",
+  "source_digest": "c182f515123de2e623478c87c74c3b070b65bba1bbe48492697abe74b45fdf78",
+  "target_id": "proposition"
+}
