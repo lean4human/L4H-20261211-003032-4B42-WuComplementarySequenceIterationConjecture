@@ -14,4 +14,4 @@ def wishpool_target_prop : Prop :=
         (fun m : Nat => (fNotP m : Real) / (m : Real) ^ (1 + 1 / (k : Real)))
         Filter.atTop Filter.atTop →
       ∀ n : Nat, 1 ≤ n →
-        Function.iterate (fun x : Nat => n + countNotP x) (k + 1) n = fP n
+        Nat.rec (motive := fun _ => Nat) n (fun _ x => n + countNotP x) (k + 1) = fP n
