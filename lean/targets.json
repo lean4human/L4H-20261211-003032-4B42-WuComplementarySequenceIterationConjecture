@@ -24,6 +24,30 @@
           "value": "这个猜想问的是，一条互补序列的增长速度能否统一控制求另一条序列各项所需的迭代步数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first term uses enumeration index zero and the count at input zero is zero. The growth condition includes parameter one. The zero term of the quotient does not affect the limit. An initial fixed point requires zero updates.",
+        "correspondence": {
+          "conclusion": "For every positive target index the iteration reaches the corresponding enumerated value within the positive integer parameter plus one updates.",
+          "correspondence": "Natural-number recursion has the requested index as its zero-step value and applies the counting update once at each successor. The equality at the allowed final update expresses arrival by that update because the sought value is fixed.",
+          "definitions": "Printed page 2 defines increasing one-based positive enumerations, the complementary counting function and the least fixed point. Algorithm 1 on page 4 starts from the requested index.",
+          "hypotheses": "The definition at every positive index presupposes infinite positive parts. Wu writes grows faster than on printed page 18. The frozen manuscript makes the adopted quotient limit and the positive integer parameter explicit.",
+          "reviewer": "site-review-IugOCOekvvE3PA082rXIqTgVAJ6Z6bZKzthr6ZENB5s",
+          "scope": "The bound covers Algorithm 1 from the index for arbitrary predicates under the growth hypothesis. Wu gives the consecutive-gap theorem and the bisection algorithm in separate passages.",
+          "source_statement": "Section 2.3, Conjecture 2, printed page 18 of the 2025 journal version of Algorithms for Complementary Sequences, states a conditional upper bound on function iteration."
+        },
+        "dependencies": "Mathlib supplies natural-number enumeration, set cardinality, real powers and filter limits. Lean natural-number recursion encodes the updates. The fixed-point interpretation follows from the inclusive counts on printed page 2.",
+        "domains": "The predicate is on natural numbers. Enumerated values and queried indices are positive, counting inputs may be zero, and the ratio and exponent are evaluated over the reals.",
+        "evidence": {
+          "audit_sha256": "29c44bd178453faed7383c8656955d8ef3b2cf384d342a69af5b84edc266a57b",
+          "owner_pull_request": 2,
+          "proposal_sha256": "711bdff6086f1f396a1b9b4971100be4731682ee9feb4c9a0d93460aeb085fcf"
+        },
+        "nonvacuity": "Take the negative part to be the positive cubes with the parameter equal to one. Both parts are infinite and the cube enumeration divided by the square of its index tends to positive infinity.",
+        "preparer": "site-publication-2554ea6fcc04c452ff628c31246efd658c108110",
+        "reviewer": "site-review-IugOCOekvvE3PA082rXIqTgVAJ6Z6bZKzthr6ZENB5s",
+        "source_sha256": "cbc2370bfdb6428102b0f68e2fe34d338367c3ec0e6778d645aee5aaf11b76f9",
+        "target_digest": "5e2503feca0c2392ea9a694b7c2c250c98eccb489d48c693403c039f635fde88"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "2554ea6fcc04c452ff628c31246efd658c108110",
         "sha256": "cbc2370bfdb6428102b0f68e2fe34d338367c3ec0e6778d645aee5aaf11b76f9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5e2503feca0c2392ea9a694b7c2c250c98eccb489d48c693403c039f635fde88"
     }
   }
