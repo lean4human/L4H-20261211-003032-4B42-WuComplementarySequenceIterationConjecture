@@ -31,11 +31,11 @@
         "locator": "Section 2.3, Conjecture 2, printed page 18. Definitions on printed page 2 and Algorithm 1 on printed page 4.",
         "path": "README.md",
         "prior_credit": "Chai Wah Wu proposed this conjecture in Algorithms for Complementary Sequences. Wu credits J. Lambek and L. Moser with the iteration from the index and cites their earlier bound under a pointwise gap condition.",
-        "revision": "8217be34930b362933269c75dc15494a742a6cda",
-        "sha256": "c182f515123de2e623478c87c74c3b070b65bba1bbe48492697abe74b45fdf78"
+        "revision": "2554ea6fcc04c452ff628c31246efd658c108110",
+        "sha256": "cbc2370bfdb6428102b0f68e2fe34d338367c3ec0e6778d645aee5aaf11b76f9"
       },
       "state": "preparing",
-      "target_digest": "c97ddb1151ad3983052aac1c5e6258f8ea8ce1bb13eee334423642d057cfa5a9"
+      "target_digest": "5e2503feca0c2392ea9a694b7c2c250c98eccb489d48c693403c039f635fde88"
     }
   }
 }
