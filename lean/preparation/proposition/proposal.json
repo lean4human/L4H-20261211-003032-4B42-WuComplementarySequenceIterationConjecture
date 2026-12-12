@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P$ be a predicate on the natural numbers for which infinitely many positive integers satisfy $P$ and infinitely many fail it. Write $f_P(m)$ and $f_{\\neg P}(m)$ for the $m$-th positive integers in the respective sets, listed in increasing order starting with index one.",
+      "id": "positive-enumerations",
+      "lean_fragment": "  ∀ P : Nat → Prop,\n    let positiveP : Set Nat := {m | 0 < m ∧ P m}\n    let positiveNotP : Set Nat := {m | 0 < m ∧ ¬ P m}\n    let fP : Nat → Nat := fun n => Nat.nth positiveP (n - 1)\n    let fNotP : Nat → Nat := fun n => Nat.nth positiveNotP (n - 1)\n    let countNotP : Nat → Nat := fun x => Set.ncard {m : Nat | 0 < m ∧ m ≤ x ∧ ¬ P m}\n    Set.Infinite positiveP →\n    Set.Infinite positiveNotP →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonnegative integer $x$, let\n$$\nC_{\\neg P}(x)=\\#\\{b\\in\\mathbb{N}:1\\le b\\le x,\\ \\neg P(b)\\}.\n$$",
+      "id": "complement-count",
+      "lean_fragment": "let countNotP : Nat → Nat := fun x => Set.ncard {m : Nat | 0 < m ∧ m ≤ x ∧ ¬ P m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here “grows faster than” has the asymptotic meaning\n$$\n\\lim_{m\\to\\infty}\\frac{f_{\\neg P}(m)}{m^{1+1/k}}=+\\infty.\n$$",
+      "id": "asymptotic-growth",
+      "lean_fragment": "    ∀ k : Nat, 1 ≤ k →\n      Filter.Tendsto\n        (fun m : Nat => (fNotP m : Real) / (m : Real) ^ (1 + 1 / (k : Real)))\n        Filter.atTop Filter.atTop →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, set $g_n(x)=n+C_{\\neg P}(x)$. The function iteration starts at $x_0=n$ and updates by $x_{j+1}=g_n(x_j)$ until it reaches the least fixed point $f_P(n)$.",
+      "id": "iteration-and-start",
+      "lean_fragment": "Nat.rec (motive := fun _ => Nat) n (fun _ x => n + countNotP x) (k + 1) = fP n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Wu’s Conjecture 2 asserts that for every such predicate $P$ and every integer $k\\ge 1$, if $f_{\\neg P}(m)$ grows faster than $m^{1+1/k}$, then the function iteration reaches $f_P(n)$ in at most $k+1$ updates for every positive integer $n$.\n\nHere “grows faster than” has the asymptotic meaning\n$$\n\\lim_{m\\to\\infty}\\frac{f_{\\neg P}(m)}{m^{1+1/k}}=+\\infty.\n$$\nA fixed point stays fixed under further updates, so the asserted bound is $x_{k+1}=f_P(n)$.",
+      "id": "uniform-iteration-bound",
+      "lean_fragment": "    ∀ k : Nat, 1 ≤ k →\n      Filter.Tendsto\n        (fun m : Nat => (fNotP m : Real) / (m : Real) ^ (1 + 1 / (k : Real)))\n        Filter.atTop Filter.atTop →\n      ∀ n : Nat, 1 ≤ n →\n        Nat.rec (motive := fun _ => Nat) n (fun _ x => n + countNotP x) (k + 1) = fP n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2554ea6fcc04c452ff628c31246efd658c108110",
+  "reading": {
+    "en": {
+      "contribution": "The frozen reading interprets faster growth as divergence to positive infinity of the quotient by the specified power. The iteration starts at the requested index and the step bound must hold for every positive index.",
+      "credit": "Chai Wah Wu proposed Conjecture Two in Algorithms for Complementary Sequences in twenty twenty-five. Wu credits J. Lambek and L. Moser for the iteration from the requested index and the two-step bound under a separate condition on every consecutive gap.",
+      "motivation": "Chai Wah Wu asks whether sufficiently fast growth of one complementary sequence bounds how many updates are needed to find any term of the other sequence.",
+      "statement": "Wu’s Conjecture 2 asserts that for every such predicate $P$ and every integer $k\\ge 1$, if $f_{\\neg P}(m)$ grows faster than $m^{1+1/k}$, then the function iteration reaches $f_P(n)$ in at most $k+1$ updates for every positive integer $n$.\n\nHere “grows faster than” has the asymptotic meaning\n$$\n\\lim_{m\\to\\infty}\\frac{f_{\\neg P}(m)}{m^{1+1/k}}=+\\infty.\n$$\nA fixed point stays fixed under further updates, so the asserted bound is $x_{k+1}=f_P(n)$.",
+      "title": "Wu’s Conjecture 2 on the iteration bound for complementary sequences"
+    },
+    "zh": {
+      "contribution": "冻结题面将增长较快解释为补序列项除以指定幂后的商趋于正无穷。迭代从所求项的下标开始，步数上界适用于每个正整数下标。",
+      "credit": "Chai Wah Wu 于二零二五年在《Algorithms for Complementary Sequences》中提出猜想二。吴将从所求项下标起算的迭代及逐项间距条件下的两步上界归功于 J. Lambek 和 L. Moser。",
+      "motivation": "吴考察互补数列中一条序列增长足够快时，能否统一限制求另一条序列任一项所需的迭代步数。",
+      "statement": "吴的猜想二断言，对每个符合条件的谓词 $P$ 和每个整数 $k\\ge 1$，若 $f_{\\neg P}(m)$ 的增长快于 $m^{1+1/k}$，则对每个正整数 $n$，函数迭代至多更新 $k+1$ 次就到达 $f_P(n)$。\n\n这里将“增长快于”理解为以下渐近条件\n$$\n\\lim_{m\\to\\infty}\\frac{f_{\\neg P}(m)}{m^{1+1/k}}=+\\infty.\n$$\n到达不动点后，继续更新也保持原值，所以猜想的步数上界等价于 $x_{k+1}=f_P(n)$。",
+      "title": "吴的互补序列迭代步数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-003032-4B42-WuComplementarySequenceIterationConjecture",
+  "review_scope": {
+    "boundary_cases": "The first term uses enumeration index zero and the count at input zero is zero. The growth condition includes parameter one. The zero term of the quotient does not affect the limit. An initial fixed point requires zero updates.",
+    "correspondence": {
+      "conclusion": "For every positive target index the iteration reaches the corresponding enumerated value within the positive integer parameter plus one updates.",
+      "correspondence": "Natural-number recursion has the requested index as its zero-step value and applies the counting update once at each successor. The equality at the allowed final update expresses arrival by that update because the sought value is fixed.",
+      "definitions": "Printed page 2 defines increasing one-based positive enumerations, the complementary counting function and the least fixed point. Algorithm 1 on page 4 starts from the requested index.",
+      "hypotheses": "The definition at every positive index presupposes infinite positive parts. Wu writes grows faster than on printed page 18. The frozen manuscript makes the adopted quotient limit and the positive integer parameter explicit.",
+      "reviewer": "site-review-IugOCOekvvE3PA082rXIqTgVAJ6Z6bZKzthr6ZENB5s",
+      "scope": "The bound covers Algorithm 1 from the index for arbitrary predicates under the growth hypothesis. Wu gives the consecutive-gap theorem and the bisection algorithm in separate passages.",
+      "source_statement": "Section 2.3, Conjecture 2, printed page 18 of the 2025 journal version of Algorithms for Complementary Sequences, states a conditional upper bound on function iteration."
+    },
+    "dependencies": "Mathlib supplies natural-number enumeration, set cardinality, real powers and filter limits. Lean natural-number recursion encodes the updates. The fixed-point interpretation follows from the inclusive counts on printed page 2.",
+    "domains": "The predicate is on natural numbers. Enumerated values and queried indices are positive, counting inputs may be zero, and the ratio and exponent are evaluated over the reals.",
+    "nonvacuity": "Take the negative part to be the positive cubes with the parameter equal to one. Both parts are infinite and the cube enumeration divided by the square of its index tends to positive infinity.",
+    "preparer": "site-publication-2554ea6fcc04c452ff628c31246efd658c108110",
+    "reviewer": "site-review-IugOCOekvvE3PA082rXIqTgVAJ6Z6bZKzthr6ZENB5s",
+    "source_sha256": "cbc2370bfdb6428102b0f68e2fe34d338367c3ec0e6778d645aee5aaf11b76f9",
+    "target_digest": "5e2503feca0c2392ea9a694b7c2c250c98eccb489d48c693403c039f635fde88"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "Section 2.3, Conjecture 2, printed page 18. Definitions on printed page 2 and Algorithm 1 on printed page 4.",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu proposed this conjecture in Algorithms for Complementary Sequences. Wu credits J. Lambek and L. Moser with the iteration from the index and cites their earlier bound under a pointwise gap condition.",
+    "revision": "2554ea6fcc04c452ff628c31246efd658c108110",
+    "sha256": "cbc2370bfdb6428102b0f68e2fe34d338367c3ec0e6778d645aee5aaf11b76f9"
+  },
+  "source_digest": "cbc2370bfdb6428102b0f68e2fe34d338367c3ec0e6778d645aee5aaf11b76f9",
+  "sources": {
+    "README.md": {
+      "sha256": "cbc2370bfdb6428102b0f68e2fe34d338367c3ec0e6778d645aee5aaf11b76f9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ P : Nat → Prop,\n    let positiveP : Set Nat := {m | 0 < m ∧ P m}\n    let positiveNotP : Set Nat := {m | 0 < m ∧ ¬ P m}\n    let fP : Nat → Nat := fun n => Nat.nth positiveP (n - 1)\n    let fNotP : Nat → Nat := fun n => Nat.nth positiveNotP (n - 1)\n    let countNotP : Nat → Nat := fun x => Set.ncard {m : Nat | 0 < m ∧ m ≤ x ∧ ¬ P m}\n    Set.Infinite positiveP →\n    Set.Infinite positiveNotP →\n    ∀ k : Nat, 1 ≤ k →\n      Filter.Tendsto\n        (fun m : Nat => (fNotP m : Real) / (m : Real) ^ (1 + 1 / (k : Real)))\n        Filter.atTop Filter.atTop →\n      ∀ n : Nat, 1 ≤ n →\n        Nat.rec (motive := fun _ => Nat) n (fun _ x => n + countNotP x) (k + 1) = fP n\n",
+    "state": "preparing",
+    "target_digest": "5e2503feca0c2392ea9a694b7c2c250c98eccb489d48c693403c039f635fde88"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first positive index maps to enumeration index zero. The value of the predicate at zero has no effect on either set.",
+      "clause": "positive-enumerations",
+      "conclusion": "The negative enumeration enters the growth hypothesis, and the positive enumeration supplies the value that the iteration must reach.",
+      "definitions": "The two sets consist of positive naturals satisfying the predicate and positive naturals failing it. Natural-number enumeration uses the index decreased by one.",
+      "dependencies": "Mathlib provides the natural-number enumeration and infinitude predicates representing Wu’s two enumerations on printed page 2.",
+      "hypotheses": "Each positive part is required to be infinite, so both enumerations are defined at every positive index used in the conjecture.",
+      "nonvacuity": "The positive cubes give infinitely many excluded values. Every positive cube followed by one gives an included value, so the other part is infinite too.",
+      "quantifiers": "The outer binder ranges over every predicate on natural numbers. Each positive index selects a term of the increasing enumeration.",
+      "scope_and_credit": "Wu defines the two sequences for a general predicate on printed page 2. This clause ranges over arbitrary predicates, as used by Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The counted set is empty at input zero, and a negative-part value equal to a positive input is counted at that input.",
+      "clause": "complement-count",
+      "conclusion": "The update adds the count of the negative part to the original positive target index, which remains fixed across applications.",
+      "definitions": "The cardinality of the bounded set is Wu’s complementary count. Membership requires a positive value at most the input and failure of the predicate.",
+      "dependencies": "Set cardinality applies to a subset of the finite interval of positive naturals at most the input. The count uses the declared predicate and interval.",
+      "hypotheses": "The inclusive upper bound makes the counted set finite for every natural input, including when the entire negative part is infinite.",
+      "nonvacuity": "For the negative part consisting of positive cubes, input one counts its single first element and input zero counts the empty set.",
+      "quantifiers": "For each natural input to the update, the count ranges over all natural candidates from one through that input, inclusive.",
+      "scope_and_credit": "Printed page 2 defines the complementary count in Section 2. Algorithm 1 uses that count inside the fixed-point map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parameter one is included and squares the index in the denominator. Index zero falls outside every sufficiently late tail of the limit.",
+      "clause": "asymptotic-growth",
+      "conclusion": "The growth condition is an antecedent for the iteration bound, which then applies at each positive target index.",
+      "definitions": "The frozen ratio divides the real-valued negative enumeration by the index raised to one plus the reciprocal of the parameter.",
+      "dependencies": "Mathlib real powers and filter convergence express the quotient limit. Real coercions give real division and exponentiation.",
+      "hypotheses": "Every positive integer parameter is allowed and both positive parts are infinite. The frozen reading of the comparative condition requires the real quotient to tend to positive infinity.",
+      "nonvacuity": "With the positive cubes as the negative enumeration and parameter one, the ratio at each positive index equals that index and tends to positive infinity.",
+      "quantifiers": "The conjecture applies to every positive integer parameter. The limit runs through natural indices independently of the later universal target index.",
+      "scope_and_credit": "Wu poses the comparative condition on printed page 18. The conjecture sentence states the condition in words and uses a discrete step bound. The quotient limit and positive integer parameter are the readings used by the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero applications leave the initial index in place. When the initial index is the sought fixed point, all later applications also leave it there.",
+      "clause": "iteration-and-start",
+      "conclusion": "The least fixed point is the requested term of the positive enumeration. The target states arrival at that value using function iteration.",
+      "definitions": "The natural-number recursor has the queried index as its zero-step value. At each successor it adds the complementary count of the current value to the same initial index.",
+      "dependencies": "The natural-number recursor supplies the zero and successor rules. Induction gives the same value as repeated applications of the map on printed page 2. Algorithm 1 on printed page 4 uses this initial value and update.",
+      "hypotheses": "The queried index is positive and both enumerations exist there. Each update value is natural because the count is natural.",
+      "nonvacuity": "For the positive cubes as the negative part and target index two, the first update sends two to three, the second positive integer outside the cubes.",
+      "quantifiers": "For each positive query and successive update number, the same counting map is applied with the queried index held constant.",
+      "scope_and_credit": "Algorithm 1 on page 4 starts from the index. Wu attributes the corresponding method to Lambek and Moser in Section 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound includes the first queried index and parameter one. If the initial point is fixed, the result after every update equals it. Arrival at the final permitted update also satisfies the equality.",
+      "clause": "uniform-iteration-bound",
+      "conclusion": "Reaching the least fixed point by the parameter plus one updates gives equality at that update because further updates preserve it. The equality also witnesses the bound.",
+      "definitions": "The step bound is equality between the result after the specified number of updates and the requested positive enumeration term.",
+      "dependencies": "The fixed-point identity uses the count of positive-part values at its enumerated term and the partition of positive integers into the two parts.",
+      "hypotheses": "The growth hypothesis is a single limit on the negative enumeration. The conclusion includes every positive requested index without a threshold.",
+      "nonvacuity": "The growth antecedent is satisfiable with the negative enumeration of positive cubes and parameter one, so it gives a substantive iteration condition.",
+      "quantifiers": "For every admissible predicate and positive integer parameter with the growth hypothesis, the conclusion covers every positive target index.",
+      "scope_and_credit": "Wu poses the uniform bound in Conjecture 2 on printed page 18. Theorem 1 on printed page 4 assumes a lower bound for each consecutive gap. Algorithm 2 on printed page 19 uses bisection.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "711bdff6086f1f396a1b9b4971100be4731682ee9feb4c9a0d93460aeb085fcf",
+  "repository": "lean4human/L4H-20261211-003032-4B42-WuComplementarySequenceIterationConjecture",
+  "reviewer_operation": "site-review-IugOCOekvvE3PA082rXIqTgVAJ6Z6bZKzthr6ZENB5s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Wu poses the complete numbered conjecture in Section 2.3 on printed page 18 of the 2025 journal article. Printed pages 2 through 4 define the one-based positive enumerations, inclusive counting interval, least fixed point and start of Algorithm 1. The frozen manuscript specifies positive integer parameters and interprets grows faster than as divergence of a quotient to positive infinity. The conjecture sentence gives the comparative growth condition in words. Natural-number recursion starts at the queried index. Induction on the step count identifies every successor with one application of the inclusive counting update. The equality at the final permitted update covers every positive query because the required term is a fixed point. The pointwise consecutive-gap theorem, bisection discussion and exact pyramidal formula in Conjecture 1 have distinct assumptions or conclusions.",
+  "source_digest": "cbc2370bfdb6428102b0f68e2fe34d338367c3ec0e6778d645aee5aaf11b76f9",
+  "target_id": "proposition"
+}
